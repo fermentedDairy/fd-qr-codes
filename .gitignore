@@ -1,0 +1,24 @@
+# Maven target output
+target/
+**/target/
+
+# IDE
+.idea/
+*.iml
+.ipr
+.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+
+# Build artifacts
+dist/
+build/
