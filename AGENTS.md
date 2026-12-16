@@ -28,8 +28,9 @@ it in the root `<modules>` section. The parent has no `<modules>` block currentl
 
 ## Gotchas
 
-- **JDK mismatch.** `.idea/misc.xml` sets the IDE language level to **JDK 25** (project-jdk `temurin-25`),
-  but `pom.xml` compiles with `maven.compiler.release=17`, and this machine has Java **26** via sdkman.
-  Decide on a single release target and set it consistently across `pom.xml` and IDEA before writing code.
+- **Active JDK.** This machine uses sdkman; `java -version` currently reports Homebrew's OpenJDK **27**,
+  not the intended build target. Java **25.0.2** (`~/.sdkman/candidates/java/25.0.2-tem`) is installed for use.
+  Set `JAVA_HOME=/home/edward-cheesman/.sdkman/candidates/java/25.0.2-tem` (or switch sdkman) so Maven builds
+  against 25 — matching `pom.xml`'s `maven.compiler.release=25` and IDEA's JDK 25.
 - There is no CI, pre-commit hook, or task runner config here — don't look for one.
 - No other instruction files exist (`CLAUDE.md`, `.cursorrules`, `.github/copilot-instructions.md`).
