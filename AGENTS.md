@@ -17,6 +17,19 @@ Coordinates: groupId `org.fermented.dairy`, artifactId `fd-qr-codes`, version `0
 - Test only: `mvn test`
 - Single module once it exists: run from that module's directory, or `mvn -pl <artifactId> ...`
 
+### Makefile (optional)
+
+A thin wrapper over the Maven wrapper lives at the repo root; each recipe pins JAVA_HOME to Java 25:
+
+```bash
+make help      # list targets
+make compile   # compile only
+make test      # run tests
+make build     # mvn install (into local repo)
+make clean     # remove target/
+make module-build module=<artifactId>   # single module + its deps (-am)
+```
+
 There are no tests, linters, formatters, typecheckers, or codegen wired up yet. JUnit 5 and
 Logback versions are declared as properties (`junit.version`, `logback.version`) but not added to
 any dependencies — wire them into a module when you add one.
