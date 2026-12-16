@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Code-smell categories enforced by maven-pmd-plugin. Any violation fails the build. -->
+<ruleset name="fd-qr-codes"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.net/ruleset_2_0_0.xsd">
+
+    <description>Strict code-smell rules; failures fail the build.</description>
+
+    <!-- Error-prone bugs: null derefs, unchecked casts, etc. -->
+    <rule ref="category/java/errorprone.xml"/>
+
+    <!-- Complexity / maintainability -->
+    <rule ref="category/java/multithreading.xml"/>
+    <rule ref="category/java/performance.xml"/>
+
+    <!-- Naming (LongVariable, ShortVariable, TooManyImports) and dead-code/best practices
+         (UnusedLocalVariable, MissingSwitchDefault, AvoidReassigningLoopVariables). -->
+    <rule ref="category/java/codestyle.xml"/>
+    <rule ref="category/java/bestpractices.xml"/>
+
+</ruleset>

@@ -39,6 +39,10 @@ fd-qr-codes/
 mvn clean install
 ```
 
-<!--
-TODO: add usage instructions once modules exist.
--->
+Both Checkstyle (phase `verify`) and PMD (phase `test`) are enforced on every child module via config
+files at the repo root (`checkstyle.xml`, `.pmd.ruleset.xml`). To lint a new module, copy the plugin
+block from `demo/pom.xml` — see `AGENTS.md`. Run the example module's full lint build with:
+
+```bash
+make build      # mvn install; fails if demo/ trips any Checkstyle or PMD rule
+```

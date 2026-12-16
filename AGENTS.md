@@ -4,9 +4,16 @@ Instructions for working in this repo.
 
 ## What this is
 
-An empty **Maven parent aggregator** project (Java). Nothing compiles here yet — there are
-no sources and no `<modules>` registered; the only thing under build control is the parent POM.
-Child modules live in subdirectories listed in the root `<modules>`.
+A **Maven parent aggregator** project (Java). The parent itself holds no sources; all code lives in
+child modules. A single example module (`demo`) ships with every checkout so you can run a full lint
+build immediately. Child modules live in subdirectories listed in the root `<modules>`.
+
+Linting is wired into the parent's `<pluginManagement>` as two rules that both **fail the build**:
+
+| Tool | Phase | What it catches | Config file |
+|------|-------|-----------------|-------------|
+| Checkstyle (`maven-checkstyle-plugin` 3.5.0, core 9.3) | `verify` | style/formatting (indentation, whitespace, magic numbers, imports, etc.) | `checkstyle.xml` at repo root |
+| PMD (`maven-pmd-plugin` 3.28.0, engine 7.17.0) | `test` | code smells (`UnusedPrivateField`, `SystemPrintln`, short names, dead code, …) | `.pmd.ruleset.xml` at repo root |
 
 Coordinates: groupId `org.fermented.dairy`, artifactId `fd-qr-codes`, version `0.1.0-SNAPSHOT`.
 
@@ -30,14 +37,42 @@ make clean     # remove target/
 make module-build module=<artifactId>   # single module + its deps (-am)
 ```
 
-There are no tests, linters, formatters, typecheckers, or codegen wired up yet. JUnit 5 and
-Logback versions are declared as properties (`junit.version`, `logback.version`) but not added to
-any dependencies — wire them into a module when you add one.
+JUnit 5 and Logback versions are declared as properties (`junit.version`, `logback.version`) but not
+added to any dependency yet — wire them into a module when you add one. Codegen/formatters are also
+unwired; enable them per-module when needed.
+
+### Opting a child module into Checkstyle + PMD
+
+`<pluginManagement>` in the **parent** only pins versions/config — it does *not* bind the plugins to
+the lifecycle. A child must reference each plugin explicitly (with an execution) for enforcement to
+run. The bundled `demo/` module shows exactly this pattern; copy it verbatim when adding another
+module that should be linted:
+
+```xml
+<!-- demo/pom.xml -->
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-checkstyle-plugin</artifactId>
+        </plugin>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-pmd-plugin</artifactId>
+        </plugin>
+    </plugins>
+</build>
+```
+
+Both rules load their config from files at the **repo root**: `checkstyle.xml` and `.pmd.ruleset.xml`.
+Because `<configLocation>` resolves relative to each module's basedir during a reactor build, keep those
+files at the repo root (do **not** drop copies next to a module's sources). If you want a module to skip
+linting, simply omit the two `<plugin>` entries above — its build won't run either rule.
 
 ## Adding a child module
 
 See `README.md`. In short: create the folder + its own `pom.xml` inheriting the parent, then register
-it in the root `<modules>` section. The parent has no `<modules>` block currently — add one.
+it in the root `<modules>` section (`demo` is registered there today as the example module).
 
 ## Gotchas
 
