@@ -48,7 +48,6 @@
                     <configuration>
                         <configLocation>checkstyle.xml</configLocation>
                         <failOnViolation>true</failOnViolation>
-                        <includeTests>false</includeTests>
                     </configuration>
                     <executions>
                         <execution>
